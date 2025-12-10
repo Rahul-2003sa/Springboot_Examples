@@ -1,0 +1,36 @@
+package com;
+
+interface Pizza{
+	void description();
+	int  price();
+}
+
+class SmallPizza implements Pizza{
+	public void description() {
+		System.out.println("This is simple pizza");
+	}
+	public int price() {
+		return 10;
+	}
+}
+
+class MediumPizza implements Pizza{
+	public void description() {
+		System.out.println("This is simple pizza");
+	}
+	public int price() {
+		return 10;
+	}
+}
+class LargePizza implements Pizza{
+	public void description() {
+		System.out.println("This is simple pizza");
+	}
+	public int price() {
+		return 10;
+	}
+}
+
+public class DecoratorPattern {
+
+}

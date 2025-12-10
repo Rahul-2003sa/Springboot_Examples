@@ -1,0 +1,51 @@
+package com;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.EqualsAndHashCode;
+
+@Entity
+@Table(name = "employees")
+@Getter
+@Setter
+@NoArgsConstructor            // required by JPA
+@AllArgsConstructor
+@ToString(onlyExplicitlyIncluded = true)
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Employee {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Include
+    private Long id;
+
+    @Column(nullable = false)
+    @ToString.Include
+    private String name;
+
+    // use lower-case field name
+    @ToString.Include
+    private double salary;
+
+    // Do NOT include department in toString to avoid recursive printing
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+    // convenience constructor (without id)
+    public Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+}

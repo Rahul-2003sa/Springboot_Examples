@@ -1,0 +1,73 @@
+package com;
+
+interface Pizza{
+	void description();
+	int  price();
+}
+
+class SmallPizza implements Pizza{
+	public void description() {
+		System.out.println("This is simple pizza");
+	}
+	public int price() {
+		return 10;
+	}
+}
+
+class MediumPizza implements Pizza{
+	public void description() {
+		System.out.println("This is simple pizza");
+	}
+	public int price() {
+		return 10;
+	}
+}
+class LargePizza implements Pizza{
+	public void description() {
+		System.out.println("This is simple pizza");
+	}
+	public int price() {
+		return 10;
+	}
+}
+
+abstract class PizzaDecorator implements Pizza{
+	public Pizza pizza;
+	
+	public PizzaDecorator(Pizza pizza) {
+		this.pizza=pizza;
+	}
+	public void description() {
+		pizza.description();
+	}
+	public int price() {
+		return pizza.price();
+	}
+}
+
+class AddCheese extends PizzaDecorator{
+	public AddCheese(Pizza pizza) {
+		super(pizza);
+	}
+	public void description() {
+		System.out.println("These extra layered with Cheese Pizza " );;
+	}
+	public int price() {
+		return pizza.price()+50;
+	}
+}
+class AddChicken extends PizzaDecorator{
+	public AddChicken(Pizza pizza) {
+		super(pizza);
+	}
+	public void description() {
+		System.out.println("These extra layered with Pizza");;
+	}
+	public int price() {
+		return pizza.price()+50;
+	}
+}
+
+public class DecoratorPattern {
+
+}

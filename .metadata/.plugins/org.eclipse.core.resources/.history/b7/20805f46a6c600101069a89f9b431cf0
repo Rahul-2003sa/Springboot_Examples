@@ -1,0 +1,24 @@
+package com;
+
+import java.sql.*;
+
+public class StudentDAO {
+   private static final String insertQuery="insert into students(rollno,name,age) values(?,?,?)";
+   
+   public boolean insertStudent(Student s) {
+	   try {
+		   Connection conn=DButil.getConnection();
+		   PreparedStatement ps=conn.prepareStatement(insertQuery);
+		   
+		   ps.setInt(1,s.getRollno());
+		   ps.setString(2, s.getName());
+		   ps.setInt(3, s.getAge());
+		   
+		   int rows=ps.executeUpdate();
+		   return rows==1;
+	   }catch (Exception e) {
+		   System.out.println(e);
+		   return false;
+	   }
+   }
+}

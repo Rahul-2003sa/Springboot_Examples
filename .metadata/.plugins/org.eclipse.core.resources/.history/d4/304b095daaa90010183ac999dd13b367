@@ -1,0 +1,10 @@
+package com;
+
+interface Pizza{
+	void description();
+	void price();
+}
+
+public class DecoratorPattern {
+
+}

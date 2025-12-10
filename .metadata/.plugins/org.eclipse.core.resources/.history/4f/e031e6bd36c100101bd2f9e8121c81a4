@@ -1,0 +1,28 @@
+package com;
+import java.util.*;
+class Details {
+	int id;
+	String name;
+	String email;
+	public Details(int id,String name,String email) {
+		this.id=id;
+		this.name=name;
+		this.email=email;
+	}
+	public String toString() {
+		return ""+id+" "+name+" "+email+" ";
+	}
+}
+
+public class Student{
+	public static void main(String args[]) {
+		LinkedHashMap<Integer,Details> map=new LinkedHashMap<>();
+		map.put(1,new Details(101,"Bharath","bharath@gmail.com"));
+		map.put(2,new Details(102,"Abdul","abdul@gmail.com"));
+		
+		for(Details it:map.values()) {
+			System.out.println(it);
+		}
+		
+	}
+}
